@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>AI CV Evaluator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">AI CV Evaluator</h1>
+        <form id="uploadForm" class="mb-4">
+            <div class="mb-3">
+                <label for="cv" class="form-label">CV (PDF)</label>
+                <input type="file" class="form-control" id="cv" required>
+            </div>
+            <div class="mb-3">
+                <label for="report" class="form-label">Project Report (PDF)</label>
+                <input type="file" class="form-control" id="report" required>
+            </div>
+            <div class="mb-3">
+                <label for="jobTitle" class="form-label">Job Title</label>
+                <input type="text" class="form-control" id="jobTitle" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Upload & Evaluate</button>
+        </form>
+        <div id="progress" class="d-none">
+            <div class="progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+            </div>
+            <p class="text-center mt-2">Processing... Job ID: <span id="jobId"></span></p>
+        </div>
+        <div id="result" class="d-none card">
+            <div class="card-body">
+                <h5 class="card-title">Evaluation Result</h5>
+                <pre id="resultJson"></pre>
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
